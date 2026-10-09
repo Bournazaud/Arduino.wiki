@@ -168,7 +168,7 @@ const bpmStatus = () => {
   if (S.bpm > SEUIL_HAUT) return 'haut';
   return 'normal';
 };
-
+```
 
 ## 7. Logique de l'alarme
 
