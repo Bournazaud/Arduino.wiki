@@ -190,13 +190,43 @@ En mode Ambulance, l'alarme cardiaque est volontairement désactivée : l'écran
 
 L'Arduino et Node-RED évaluent les mêmes seuils **en parallèle** à partir de la même mesure. L'Arduino réagit donc même si le réseau tombe, et le dashboard affiche l'alarme dès qu'il reçoit le BPM.
 
-### Bibliothèques utilisées (PlatformIO)
-```ini
-lib_deps =
-    knolleary/PubSubClient
-    miguelbalboa/MFRC522
-    olikraus/U8g2
-```
+## 8. Commande des LED de l'Arduino depuis le dashboard
+
+L'interrupteur **« Sirène (bouton 1) »** du dashboard commande les LED **bleue (D7)** et **rouge (D5)** de la carte :
+
+`Dashboard (switch) → MQTT LR-ambulance/bouton1 "on"/"off" → callback Arduino → variable sireneWeb → LED D7/D5 alternées toutes les 300 ms + buzzer 587/440 Hz`
+
+La commande agit comme le bouton physique S1 : la sirène est active si **le mode Ambulance est sélectionné ET (S1 appuyé OU interrupteur dashboard activé)**. L'état du bouton de mode est donc pris en compte dans la logique.
+
+**Démonstration :**
+1. Activer l'interrupteur « Mode Ambulance » : l'OLED affiche « Passage Prioritaire ».
+2. Activer « Sirène » : les LED rouge et bleue clignotent en alternance et le buzzer émet la sirène.
+3. Désactiver « Sirène » : tout s'éteint.
+
+Autres commandes distantes : « Enregistrement BPM » (équivalent au badge) et « Mode Ambulance » (équivalent à S2). La LED verte (D6) ne s'allume que lors d'un scan de badge réel.
+
+
+## 9. Références
+
+**Matériel**
+- Capteur : [Grove – Finger-clip Heart Rate Sensor with shell (Seeed Studio Wiki)](https://wiki.seeedstudio.com/Grove-Finger-clip_Heart_Rate_Sensor_with_shell/)
+- Lecteur RFID : [Datasheet NXP MFRC522](https://www.nxp.com/docs/en/data-sheet/MFRC522.pdf)
+- Écran : [Datasheet SSD1306](https://cdn-shop.adafruit.com/datasheets/SSD1306.pdf)
+- Carte : [Arduino UNO R4 WiFi (documentation officielle)](https://docs.arduino.cc/hardware/uno-r4-wifi/)
+
+**Bibliothèques**
+- [PubSubClient](https://github.com/knolleary/pubsubclient) (MQTT)
+- [MFRC522](https://github.com/miguelbalboa/rfid) (RFID)
+- [U8g2](https://github.com/olikraus/u8g2) (OLED)
+
+**Logiciels et protocole**
+- [Node-RED](https://nodered.org/docs/) et [Dashboard 2.0 (FlowFuse)](https://dashboard.flowfuse.com)
+- [MQTT 3.1.1 (spécification OASIS)](https://docs.oasis-open.org/mqtt/mqtt/v3.1.1/mqtt-v3.1.1.html)
+- [Broker public EMQX](https://www.emqx.com/en/mqtt/public-mqtt-broker)
+
+**Inspiration**
+- [ESP32 MQTT Publish/Subscribe – Random Nerd Tutorials](https://randomnerdtutorials.com/esp32-mqtt-publish-subscribe-arduino-ide/)
+- Schémas : Tinkercad
 
 
 ---
