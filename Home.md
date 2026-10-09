@@ -140,4 +140,4 @@ lib_deps =
 
 ---
 
-👉 **Page suivante :** [[Home Trainer et Analyse|Home-Trainer-et-Analyse]]
+👉 **Page suivante :** [[Home Trainer et Analyse](https://github.com/Bournazaud/Arduino/wiki/Home%E2%80%90Trainer%E2%80%90et%E2%80%90Analyse)]
