@@ -94,23 +94,36 @@ Le circuit complet a été modélisé sur Tinkercad :
 
 ---
 
-## 5. Flow Node-RED
+## 5. Flow & Dashboard Node-RED
 
-Le tableau de bord distant permet la supervision biométrique et le contrôle du véhicule d'urgence :
+La supervision et le pilotage du banc d'essai s'effectuent via un flux Node-RED connecté au broker MQTT `broker.emqx.io`.
 
-![Capture du Flow Node-RED](images/flow_nodered.png)
-*Figure 5 : Flux Node-RED assurant la réception de la télémétrie et l'émission des commandes.*
+### Architecture du flux (Flow)
+Le flux structure la réception des trames, l'analyse des seuils d'alerte, la commande bidirectionnelle et l'affichage temps réel :
+
+<img width="1191" height="647" alt="Capture d&#39;écran 2026-10-09 180649" src="https://github.com/user-attachments/assets/f47cb85e-03ee-4cbf-9d0d-8bffd1dae74b" />
+
+*Figure 5 : Flux Node-RED structuré en 4 zones : Réception MQTT, Décision/Seuils, Dashboard UI et Commandes sortantes vers l'Arduino.*
+
+### Interface utilisateur (Dashboard & Jumeau numérique)
+Le tableau de bord reproduit en direct l'état matériel (jumeau numérique de l'écran OLED, des LEDs et du buzzer), permet de tracer les courbes d'évolution du rythme cardiaque et propose des commandes de forçage (sirène, bascule de mode) :
+
+<img width="1896" height="637" alt="Capture d&#39;écran 2026-10-02 101740" src="https://github.com/user-attachments/assets/6d1688f0-310c-4103-bf00-ef1b009aa090" />
+
+*Figure 6 : Tableau de bord de supervision en fonctionnement nominal (72 BPM, carte en ligne, état du jumeau numérique et commandes distantes).*
+
+---
 
 ### Topics MQTT utilisés
 
-| Direction | Topic | Format / Payload | Description |
+| Direction | Topic | Payload / Format | Rôle |
 | :--- | :--- | :--- | :--- |
-| **Arduino $\rightarrow$ Node-RED** | `LR-ambulance/bpm` | Valeur entière (`45`-`200`) | Fréquence cardiaque actuelle |
-| **Arduino $\rightarrow$ Node-RED** | `LR-ambulance/etat` | JSON `{"mode":...,"rec":...,"siren":...,"badge":...}` | État système consolidé |
-| **Arduino $\rightarrow$ Node-RED** | `LR-ambulance/en_ligne`| `"on"` / `"off"` (avec Last Will) | État de connexion de la passerelle |
-| **Node-RED $\rightarrow$ Arduino** | `LR-ambulance/mode` | `"ambulance"` ou `"bpm"` | Commutation du mode opérationnel |
-| **Node-RED $\rightarrow$ Arduino** | `LR-ambulance/bouton1`| `"on"` / `"off"` | Commande à distance de la sirène |
-| **Node-RED $\rightarrow$ Arduino** | `LR-ambulance/rec` | `"on"` / `"off"` | Commande à distance de l'enregistrement |
+| **Arduino $\rightarrow$ Node-RED** | `LR-ambulance/bpm` | Nombre entier (`45`-`200`) | Fréquence cardiaque brute instantanée |
+| **Arduino $\rightarrow$ Node-RED** | `LR-ambulance/etat` | JSON `{"mode":...,"rec":...,"siren":...,"badge":...}` | État consolidé de la machine |
+| **Arduino $\rightarrow$ Node-RED** | `LR-ambulance/en_ligne`| `"on"` / `"off"` | Statut de connexion (géré avec Last Will) |
+| **Node-RED $\rightarrow$ Arduino** | `LR-ambulance/mode` | `"ambulance"` ou `"bpm"` | Commande de bascule de mode |
+| **Node-RED $\rightarrow$ Arduino** | `LR-ambulance/bouton1`| `"on"` / `"off"` | Déclenchement à distance de la sirène |
+| **Node-RED $\rightarrow$ Arduino** | `LR-ambulance/rec` | `"on"` / `"off"` | Démarrage / Arrêt de la session de mesure |
 
 ---
 ## 6. Code Source & Fonctionnement
@@ -122,9 +135,9 @@ lib_deps =
     knolleary/PubSubClient
     miguelbalboa/MFRC522
     olikraus/U8g2
+```
 
 
+---
 
-
-
-
+👉 **Page suivante :** [[Home Trainer et Analyse|Home-Trainer-et-Analyse]]
