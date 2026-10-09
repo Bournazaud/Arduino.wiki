@@ -114,7 +114,7 @@ Le tableau de bord distant permet la supervision biométrique et le contrôle du
 
 ---
 ## 6. Code Source & Fonctionnement
-Le code complet est disponible dans le dépôt : [[`sketch_sep28a.ino`](sketch_sep28a.ino)](https://github.com/Bournazaud/Arduino/blob/main/sketch_sep28a.ino).
+Le code complet est disponible dans le dépôt : [[`Accéder au code`](https://github.com/Bournazaud/Arduino/blob/main/sketch_sep28a.ino)].
 
 ### Bibliothèques utilisées (PlatformIO)
 ```ini
