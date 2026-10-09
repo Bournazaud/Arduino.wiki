@@ -1,6 +1,7 @@
 # Système Télémétrique Embarqué : Suivi Cardiaque (BPM) & Alerte Prioritaire via MQTT
 
-![Prototype Ambulance / BPM] ![alt](blob:https://gemini.google.com/dc103ffb-4243-4074-876c-18ebb75b1530)
+<img width="512" height="288" alt="20261002_090625" src="https://github.com/user-attachments/assets/5cf3bf6e-9a0f-4926-9ce2-f7e5923813c9" />
+
 
 *Figure 1: Prototype complet basé sur une Arduino UNO R4 WIFI intégrant un capteur de pouls optique I2C, un module RFID RC522, un écran OLED, un buzzer et des indicateurs lumineux.*
 
@@ -16,8 +17,16 @@ Le système assure une liaison bidirectionnelle entre le prototype physique et l
 3. **Double mode opératoire** : Bascule locale (bouton poussoir) ou distante (Node-RED) entre le suivi médical (*Mode BPM*) et la signalisation prioritaire sonore/lumineuse (*Mode Ambulance*).
 4. **Communication MQTT** : Télémétrie en temps réel publiée sur un broker distant (`broker.emqx.io`) et souscription aux ordres de télécommande.
 
-
-
+```mermaid
+graph TD
+    CP["Capteur de Pouls (Grove I2C)"] -->|I2C : SDA / SCL| MCU["Arduino UNO R4 WiFi"]
+    RFID["Lecteur RFID RC522"] -->|Bus SPI : D9-D13| MCU
+    
+    MCU <--> PERIPH["Périphériques locaux<br>(OLED, Buzzer, LEDs, Boutons)"]
+    
+    MCU -->|WiFi / MQTT| BROKER["Broker MQTT (broker.emqx.io)"]
+    BROKER -->|Topics LR-ambulance/...| NR["Node-RED Dashboard"]
+```
 
 
 
@@ -58,10 +67,12 @@ Le système assure une liaison bidirectionnelle entre le prototype physique et l
 ### Schéma de câblage
 Le circuit complet a été modélisé sur Tinkercad :
 
-![Schéma structurel Tinkercad](images/schema-tikercard.png)
+<img width="512" height="396" alt="schema-tikercard" src="https://github.com/user-attachments/assets/a43e49e8-df6d-4fe6-9d11-7fc32e721f02" />
+
 *Figure 3 : Schéma structurel issu de Tinkercad.*
 
-![Schéma breadboard Tinkercad](images/circuit-tikercad.png)
+<img width="512" height="307" alt="circuit-tikercad" src="https://github.com/user-attachments/assets/d272554d-21f3-46a2-aff1-1bac797ae3cc" />
+
 *Figure 4 : Implantation breadboard du prototype.*
 
 ### Tableau des broches
@@ -102,10 +113,15 @@ Le tableau de bord distant permet la supervision biométrique et le contrôle du
 | **Node-RED $\rightarrow$ Arduino** | `LR-ambulance/rec` | `"on"` / `"off"` | Commande à distance de l'enregistrement |
 
 ---
+## 6. Code Source & Fonctionnement
+Le code complet est disponible dans le dépôt : [[`sketch_sep28a.ino`](sketch_sep28a.ino)](https://github.com/Bournazaud/Arduino/blob/main/sketch_sep28a.ino).
 
-## 6. Code Source & Points Clés
-
-Le code complet est disponible dans le dépôt.
+### Bibliothèques utilisées (PlatformIO)
+```ini
+lib_deps =
+    knolleary/PubSubClient
+    miguelbalboa/MFRC522
+    olikraus/U8g2
 
 
 
